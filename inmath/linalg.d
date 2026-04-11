@@ -1362,9 +1362,11 @@ struct Matrix(type, int rows_, int cols_) if((rows_ > 0) && (cols_ > 0)) {
                 mt sDepth  = 1.0 / (far   - near);
                 
                 ret.matrix[0][0] = 2.0 * sLength;
+                ret.matrix[0][3] = -(right+left)/(right-left);
                 ret.matrix[1][1] = 2.0 * sHeight;
-                ret.matrix[2][2] = -sDepth;
-                ret.matrix[2][3] = -near * sDepth;
+                ret.matrix[1][3] = -(top+bottom)/(top-bottom);
+                ret.matrix[2][2] = sDepth;
+                ret.matrix[3][2] = -near * sDepth;
                 ret.matrix[3][3] = 1;
                 return ret;
             }
